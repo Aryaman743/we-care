@@ -1,0 +1,82 @@
+/* Container */
+/*
+.home-container {
+  display: flex;
+  flex-direction: column;*/
+ /* min-height: calc(100vh - 50px);*/ /* leave space for global footer */
+  
+
+
+
+/* Header */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: white;
+  font-weight: bold;
+  margin-top: 0px;
+  width: 100%;
+  padding-top: 10px;
+  
+}*
+
+.logo {
+  font-size: 1.5rem;
+}
+
+.contact {
+  font-size: 0.9rem;
+}
+
+/* Hero Section */
+.hero {
+  flex: 1;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #100303;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  width: 250px;
+  text-align: center;
+}
+
+.card-img {
+  width: 100px;
+  margin-bottom: 1rem;
+  margin-left: 30px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 0.6rem;
+  background: #00bcd4;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background: #0097a7;
+}

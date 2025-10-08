@@ -1,0 +1,46 @@
+
+<form [formGroup]="userForm" (ngSubmit)="registerUser()" *ngIf="!registrationSuccess">
+  <h2>👤 User Profile</h2>
+
+  <label>Name:</label>
+  <input formControlName="name" type="text" />
+
+  <label>Password:</label>
+  <input formControlName="password" type="password" />
+
+  <label>Date of Birth:</label>
+  <input formControlName="dateOfBirth" type="date" />
+
+  <label>Gender:</label>
+  <div class="gender-options">
+    <label><input type="radio" formControlName="gender" value="Male" /> Male</label>
+    <label><input type="radio" formControlName="gender" value="Female" /> Female</label>
+  </div>
+
+  <label>Mobile Number:</label>
+  <input formControlName="mobileNumber" type="text" />
+
+  <label>Email:</label>
+  <input formControlName="email" type="email" />
+
+  <label>Pincode:</label>
+  <input formControlName="pincode" type="text" />
+
+  <label>City:</label>
+  <input formControlName="city" type="text" />
+
+  <label>State:</label>
+  <input formControlName="state" type="text" />
+
+  <label>Country:</label>
+  <input formControlName="country" type="text" />
+
+  <button type="submit">Register</button>
+</form>
+
+<div *ngIf="registrationSuccess" class="success-page">
+  <h2>Account created successfully</h2>
+  <p>Your User ID is {{ userId }}</p>
+  <button routerLink="/login/user" class="btn btn-primary">Login Now</button>
+</div>
+<router-outlet></router-outlet>

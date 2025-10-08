@@ -1,0 +1,110 @@
+<!-- Coach Form -->
+<div *ngIf="role === 'coach' && !registrationSuccess">
+  <h2><img src="assets/Images/LifeCoachLogIn.jpg" height="20px" width="20px">Life Coach Profile</h2>
+  <form [formGroup]="coachregisterForm" (ngSubmit)="coachregister()">
+    <!-- Add all input fields with validation messages as shown earlier -->
+   <!-- <button type="submit" class="btn btn-success">Register</button>-->
+    
+ <label>Name:</label>
+    <input formControlName="name" type="text" />
+    
+   
+<div *ngIf="coachregisterForm.get('name')?.touched && coachregisterForm.get('name')?.invalid" class="error">
+  <small *ngIf="coachregisterForm.get('name')?.errors?.['required']">Name is required.</small>
+  <small *ngIf="coachregisterForm.get('name')?.errors?.['minlength']">Minimum 3 characters required.</small>
+  <small *ngIf="coachregisterForm.get('name')?.errors?.['maxlength']">Maximum 50 characters allowed.</small>
+</div>
+
+
+    <label>Password:</label>
+    <input formControlName="password" type="password" />
+        
+<div *ngIf="coachregisterForm.get('password')?.touched && coachregisterForm.get('password')?.invalid" class="error">
+  <small *ngIf="coachregisterForm.get('name')?.errors?.['required']">password is required.</small>
+  <small *ngIf="coachregisterForm.get('name')?.errors?.['minlength']">Minimum 3 characters required.</small>
+  <small *ngIf="coachregisterForm.get('name')?.errors?.['maxlength']">Maximum 50 characters allowed.</small>
+</div>
+
+    <label>Date of Birth:</label>
+    <input formControlName="dateOfBirth" type="date" />
+
+ <label>Gender:</label>
+  <div class="gender-options">
+    
+    <label><input type="radio" formControlName="gender" value="Male" /> Male</label>
+    <label><input type="radio" formControlName="gender" value="Female" /> Female</label>
+  </div>
+
+
+    <label>Mobile Number:</label>
+    <input formControlName="mobileNumber" type="text" />
+        
+<div *ngIf="coachregisterForm.get('mobileNumber')?.touched && coachregisterForm.get('mobileNumber')?.invalid" class="error">
+  <small *ngIf="coachregisterForm.get('name')?.errors?.['required']">Mobile Number is required.</small>
+  <small *ngIf="coachregisterForm.get('name')?.errors?.['minlength']">Minimum 3 characters required.</small>
+  <small *ngIf="coachregisterForm.get('name')?.errors?.['maxlength']">Maximum 50 characters allowed.</small>
+</div>
+
+ <label>Specialty:</label>
+    <input formControlName="specialty" type="text" />
+        
+<div *ngIf="coachregisterForm.get('specialty')?.touched && coachregisterForm.get('specialty')?.invalid" class="error">
+  <small *ngIf="coachregisterForm.get('name')?.errors?.['required']">Specialty is required.</small>
+  <small *ngIf="coachregisterForm.get('name')?.errors?.['minlength']">Minimum 3 characters required.</small>
+  <small *ngIf="coachregisterForm.get('name')?.errors?.['maxlength']">Maximum 50 characters allowed.</small>
+</div>
+ <button type="submit" class="btn btn-success">Register</button>
+  </form>
+</div>
+
+<!-- User Form -->
+<div *ngIf="role === 'user' && !registrationSuccess">
+  <h2>User Profile</h2>
+  <form [formGroup]="userregisterForm" (ngSubmit)="userregister()">
+    <!-- Add all input fields with validation messages as shown earlier -->
+     
+<label>Name:</label>
+    <input formControlName="name" type="text" />
+
+    <label>Password:</label>
+    <input formControlName="password" type="password" />
+
+    <label>Date of Birth:</label>
+    <input formControlName="dateOfBirth" type="date" />
+
+    <label>Gender:</label>
+    <select formControlName="gender">
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select>
+
+<label>Mobile Number:</label>
+    <input formControlName="mobileNumber" type="text" />
+
+    <label>Email:</label>
+    <input formControlName="email" type="email" />
+
+    <label>Pincode:</label>
+    <input formControlName="pincode" type="text" />
+
+    <label>City:</label>
+    <input formControlName="city" type="text" />
+
+<label>State:</label>
+    <input formControlName="state" type="text" />
+
+    <label>Country:</label>
+    <input formControlName="country" type="text" />
+
+    <button type="submit" class="btn btn-success">Register</button>
+  </form>
+</div>
+
+<!-- Success Message -->
+<div *ngIf="registrationSuccess" class="success-page">
+  <h2>Account created successfully</h2>
+  <p *ngIf="role === 'coach'">Your Coach Id is {{ coachId }}</p>
+  <p *ngIf="role === 'user'">Your User Id is {{ userId }}</p>
+  <button class="btn btn-primary" [routerLink]="['/login/' + role + 's']">Login Now</button>
+  
+</div>

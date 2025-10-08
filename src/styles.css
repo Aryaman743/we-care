@@ -1,0 +1,98 @@
+/* You can add global styles to this file, and also import other style files */
+
+nav{
+    background-color: #140808;
+    
+    
+}
+
+.logo{
+    font-family: navBrandFont;
+    color:rgb(223, 40, 40);
+}
+
+.logo:hover{
+    color: rgb(219, 216, 216);
+}
+
+.myitem{
+    font-family:'Montserrat', sans-serif;
+    font-size:13px;
+}
+
+.mylink{
+    color:white;
+}
+
+.mylink:hover{
+    color: rgb(219, 216, 216);
+}
+
+body{
+    background-image: url(./assets/Images/cloud-2725520_960_720.jpg );
+    
+    background-repeat: no-repeat;
+    background-size: cover;
+    /* background-color: rgb(226, 227, 228); */
+}
+
+.content{
+    overflow-x: hidden;
+}
+
+#page-container {
+    position: relative;
+    min-height: 100vh;
+  }
+  
+#content-wrap {
+    padding-bottom: 2.5rem;    /* Footer height */
+}
+  
+#footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: rgb(0, 0, 0);
+    color: white;
+    text-align: center;
+    font-family:'Montserrat', sans-serif;
+    font-size: 11px;
+    padding-top: 7px;
+    height: 30px;            /* Footer height */
+}
+
+
+@font-face{
+    font-family: navBrandFont;
+    src:url(./assets/Fonts/Oswald-Heavy.ttf);
+}
+
+@font-face{
+    font-family: myFont;
+    src:url(./assets/Fonts/Oswald-Medium.ttf);
+}
+.navbar-brand.logo{
+    color: azure;
+    display: flex;
+    justify-content: space-between;
+    width: 87%;
+    
+}
+.fa.fa-phone{
+    color: aliceblue;
+    
+}
+.nav-item.myitem .nav-link.mylink.disable {
+    color: white !important; 
+          /* Applies to the entire link */
+}
+
+.nav-item.myitem .nav-link.mylink.disable b {
+    color: white !important;
+          /* Applies to the bold "Call Us : 080 2233447" */
+}
+
+.nav-item.myitem .nav-link.mylink.disable i {
+    color: white !important;       /* Applies to the phone icon */
+}
